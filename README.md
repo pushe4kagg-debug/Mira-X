@@ -2,7 +2,7 @@
 
 Mira X показывает прицел поверх выбранной игры. При переключении в браузер или Discord прицел исчезает. Выберите готовую форму, нарисуйте свою по пикселям или сделайте покадровую анимацию. Для каждой игры можно сохранить отдельный профиль.
 
-**[Скачать Mira X для Windows x64 (.exe)](https://github.com/pushe4kagg-debug/Mira-X/releases/latest/download/MiraX-Setup.exe)** · [Исходный код](src/) · [Что изменилось](https://github.com/pushe4kagg-debug/Mira-X/releases)
+**[Скачать Mira X для Windows x64 (.exe)](https://github.com/pushe4kagg-debug/Mira-X/releases/latest/download/MiraX-Setup.exe)** · [Сайт Mira X](https://pushe4kagg-debug.github.io/Mira-X/) · [Исходный код](src/) · [Что изменилось](https://github.com/pushe4kagg-debug/Mira-X/releases)
 
 ![Mira X 6.4 — зелёное перекрестие и настройки прицела для Windows](Mira-X.png)
 
@@ -33,4 +33,4 @@ Mira X показывает прицел поверх выбранной игр�
 
 - [MiraX-Setup.exe](MiraX-Setup.exe) — копия установщика версии 6.4 в корне проекта. Актуальный выпуск всегда доступен [в Releases](https://github.com/pushe4kagg-debug/Mira-X/releases/latest).
 - [src/](src/) — исходный код на C, ресурсы и тесты. Для сборки в Windows x64 понадобятся Zig 0.14.1 и NSIS 3.13. Из папки `src` запустите `build.cmd` для сборки приложения или `build-setup.cmd` для сборки вместе с установщиком.
-- [Инструкция по сборке и тестам](src/BUILD.txt) · [Руководство пользователя](src/MiraX.txt) · [Лицензия на значки Octicons](src/Octicons.txt)
+- [Инструкция по сборке и тестам](src/BUILD.txt) · [Скачать проект в ZIP](https://github.com/pushe4kagg-debug/Mira-X/archive/refs/heads/main.zip) · [Руководство пользователя](src/MiraX.txt) · [Лицензия на значки Octicons](src/Octicons.txt)
