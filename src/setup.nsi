@@ -4,7 +4,7 @@ ManifestDPIAware true
 SetCompressor /SOLID lzma
 CRCCheck force
 Name "Mira X"
-BrandingText "Mira X  6.4"
+BrandingText "Mira X  6.5"
 !include "MUI2.nsh"
 !include "x64.nsh"
 !include "WinVer.nsh"
@@ -42,10 +42,10 @@ Var Stage
   !define OLDDESK "$DESKTOP\Mira — прицел.lnk"
   InstallDir "$LOCALAPPDATA\Programs\MiraCrosshair"
 !endif
-VIProductVersion "6.4.0.0"
+VIProductVersion "6.5.0.0"
 VIAddVersionKey "ProductName" "Mira X"
-VIAddVersionKey "ProductVersion" "6.4"
-VIAddVersionKey "FileVersion" "6.4.0.0"
+VIAddVersionKey "ProductVersion" "6.5"
+VIAddVersionKey "FileVersion" "6.5.0.0"
 VIAddVersionKey "FileDescription" "Mira X — установка прицела для Windows"
 VIAddVersionKey "LegalCopyright" "Mira X"
 !define MUI_ICON "mira.ico"
@@ -158,7 +158,7 @@ Function .onInit
         StrCpy $AutoUpdate 1
         SetSilent silent
     ${EndIf}
-    StrCpy $TitleText "Установка Mira X 6.4"
+    StrCpy $TitleText "Установка Mira X 6.5"
     StrCpy $WelcomeText "Mira X показывает настраиваемый прицел в выбранных играх.$\r$\n$\r$\nВы сможете выбрать папку установки и нужные ярлыки. Для нового пользователя кнопки не назначены.$\r$\n$\r$\nВ разделе «Игры» добавьте файл EXE игры."
     StrCpy $FinishTitle "Mira X установлена"
     StrCpy $StartChoice 0
@@ -179,7 +179,7 @@ Function .onInit
         StrCpy $Upgrade 1
         StrCpy $INSTDIR "$Previous"
         ReadRegStr $PriorVersion HKCU "${ARP}" "DisplayVersion"
-        ${VersionCompare} "$PriorVersion" "6.4" $3
+        ${VersionCompare} "$PriorVersion" "6.5" $3
         ${If} $3 == 1
             MessageBox MB_OK|MB_ICONEXCLAMATION "У вас установлена более новая версия Mira X." /SD IDOK
             SetErrorLevel 4
@@ -191,7 +191,7 @@ Function .onInit
         ReadRegDWORD $DeskChoice HKCU "${ARP}" "DesktopLink"
         IfErrors 0 +2
         StrCpy $DeskChoice 0
-        StrCpy $TitleText "Обновление до Mira X 6.4"
+        StrCpy $TitleText "Обновление до Mira X 6.5"
         StrCpy $WelcomeText "Обнаружена Mira $PriorVersion.$\r$\n$\r$\nПрограмма обновится в текущей папке. Ваши рисунки, профили игр, кнопки, ярлыки и автозапуск сохранятся.$\r$\n$\r$\nЕсли программа открыта, установщик автоматически закроет её перед заменой файлов.$\r$\n$\r$\n$INSTDIR"
         StrCpy $FinishTitle "Mira X обновлена"
     ${EndIf}
@@ -311,7 +311,7 @@ Section "Mira X"
     WriteRegDWORD HKCU "${ARP}" "StartLink" $StartChoice
     WriteRegDWORD HKCU "${ARP}" "DesktopLink" $DeskChoice
     WriteRegStr HKCU "${ARP}" "DisplayName" "Mira X"
-    WriteRegStr HKCU "${ARP}" "DisplayVersion" "6.4"
+    WriteRegStr HKCU "${ARP}" "DisplayVersion" "6.5"
     WriteRegStr HKCU "${ARP}" "DisplayIcon" "$INSTDIR\$ProgramFile"
     WriteRegStr HKCU "${ARP}" "InstallLocation" "$INSTDIR"
     WriteRegStr HKCU "${ARP}" "UninstallString" '"$INSTDIR\Uninstall.exe"'

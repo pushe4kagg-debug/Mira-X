@@ -2,7 +2,8 @@
 #include <winhttp.h>
 #include "release_key.h"
 #define RELEASE_MAJOR 6
-#define RELEASE_MINOR 4
+#define RELEASE_MINOR 5
+#define MIRA_SITE L"https://pushe4kagg-debug.github.io/Mira-X/"
 #define MIRA_REPO L"pushe4kagg-debug/Mira-X"
 #define UPDATE_LIMIT (16u*1024*1024)
 static struct {DWORD advanced,manual,checked,snoozed;} options;
@@ -102,7 +103,7 @@ static int getAsset(LPCWSTR url,BYTE *dst,DWORD size,DWORD *used){
     API(SendRequest); API(ReceiveResponse); API(QueryHeaders); API(ReadData);
 #undef API
 
-    session=Open(L"MiraX/6.4",WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,NULL,NULL,0);
+    session=Open(L"MiraX/6.5",WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,NULL,NULL,0);
     if(!session||!SetTimeouts(session,6000,8000,10000,15000))goto done;
     site=Connect(session,L"github.com",INTERNET_DEFAULT_HTTPS_PORT,0);
     if(!site)goto done;
@@ -238,6 +239,9 @@ static DWORD nowSeconds(void){
     return (DWORD)((((ULONGLONG)ft.dwHighDateTime<<32)|ft.dwLowDateTime)/10000000-11644473600ULL);
 }
 static DWORD versionId(void){return (offered.version.major<<16)|offered.version.minor;}
+static void openUrl(LPCWSTR url){
+    if((INT_PTR)ShellExecuteW(mainWin,L"open",url,NULL,NULL,SW_SHOWNORMAL)<=32)warn(L"Не удалось открыть браузер.");
+}
 static void openGitHub(int which){
     WCHAR url[320];fmt(url,L"https://github.com/%s/issues",repo);
     if(which&&available){
@@ -247,7 +251,7 @@ static void openGitHub(int which){
             fmt(url,L"https://github.com%s",path);
         }else fmt(url,L"https://github.com/%s/releases/tag/v%lu.%lu",repo,m->major,m->minor);
     }
-    if((INT_PTR)ShellExecuteW(mainWin,L"open",url,NULL,NULL,SW_SHOWNORMAL)<=32)warn(L"Не удалось открыть браузер.");
+    openUrl(url);
 }
 static void planCheck(void){
     KillTimer(mainWin,13);

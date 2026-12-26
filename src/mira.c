@@ -935,7 +935,8 @@ static int hit(int x,int y){
     return 0;
 }
 static void area(int id,int x,int y,int w,int h){if(nh<N(hits))hits[nh++]=(Hit){id,x,y,w,h};}
-enum {ADVANCED=350,UPDATES,GITHUBBTN,UPDATEBTN,AUDIT,ALLOWOVERLAP,PERFORMANCE,INSTALLBTN,LATERBTN,NOTIFYBTN,NEWSBTN=375,SOURCEBTN,SOURCERESET,SAVESLOT,LIBSCROLL,LIBMOVE,BRUSHDOWN,BRUSHUP,LINEWIDTHDOWN,LINEWIDTHUP,PAINTALL,RECOLOR};
+enum {ADVANCED=350,UPDATES,GITHUBBTN,UPDATEBTN,AUDIT,ALLOWOVERLAP,PERFORMANCE,INSTALLBTN,LATERBTN,NOTIFYBTN,NEWSBTN=375,SOURCEBTN,SOURCERESET,SAVESLOT,LIBSCROLL,LIBMOVE,BRUSHDOWN,BRUSHUP,LINEWIDTHDOWN,LINEWIDTHUP,PAINTALL,RECOLOR,WEBSITEBTN};
+_Static_assert(NOTIFYBTN < 360 && WEBSITEBTN < 400, "Control ID ranges overlap");
 enum {IC_TARGET=8,IC_LIBRARY,IC_PAD,IC_SETTINGS,IC_STICK,IC_COPY,IC_TRASH,IC_SAVE,IC_REFRESH,IC_DOWNLOAD,IC_BELL,IC_NEWS,IC_EYE,IC_CLIPBOARD,IC_FOLDER,IC_RUNNING,IC_PLUS,IC_REPLACE,IC_CLOCK};
 static void symbolAt(int i,int x,int y,int side,COLORREF fg,COLORREF bg);
 static int iconFor(int id){
@@ -1720,13 +1721,14 @@ static void drawUI(HDC dc){
     else fmt(status,L"Только в активной игре   •   В списке %d",cfg.count);
     int edit=!page&&canSaveSlot();
     if(edit&&!saveError&&!*notice)fmt(status,L"%s%s",selected==editSlot?L"":L"Правки · ",ex.items[editSlot-1].name);
-    left(48,549,edit?227:page?432:376,38,status,0,saveError?RED:notice[0]||edit?MINT:SOFT);
+    int statusWidth=edit?227:(page==2&&arcadeSettings==4)?390:page?432:376;
+    left(48,549,statusWidth,38,status,0,saveError?RED:notice[0]||edit?MINT:SOFT);
     if(!page){
         btn(SHARE,edit?281:431,550,166,36,L"Копировать код",0);
         if(edit)btn(SAVESLOT,455,550,143,36,L"Сохранить",2);
         btn(SAVEAS,606,550,234,36,L"Сохранить в коллекцию",edit?0:2);
     }else if(!binding&&((page==2&&(arcadeSettings==1||arcadeSettings==2||!arcadeSettings))||(page==1&&profile>=0)))btn(AUDIT,583,550,257,36,L"Проверить конфликты",1);
-    else if(page==2&&arcadeSettings==4)githubLink();
+    else if(page==2&&arcadeSettings==4)projectLinks();
     else label(492,549,348,38,L"Закрытие окна сворачивает Mira X в трей",0,SOFT,DT_RIGHT);
     if(page==2&&!binding&&!arcadeSettings)btn(PERFORMANCE,443,550,132,36,L"Нагрузка",0);
     bindPreview();
@@ -2026,6 +2028,7 @@ static void action(int id,int key,int x,int y){
     if(id==PERFORMANCE){arcadeSettings=5;hot=0;refresh();return;}
     if(id==UPDATES){arcadeSettings=4;hot=0;refresh();return;}
     if(id==SOURCEBTN&&!updateThread&&!installer){beginName(6,-1);return;}
+    if(id==WEBSITEBTN){openUrl(MIRA_SITE);return;}
     if(id==GITHUBBTN){openGitHub(0);return;}
     if(id==UPDATEBTN){startUpdate(CHECK_NOW);return;}
     if(id==INSTALLBTN){startUpdate(INSTALL_NOW);return;}
@@ -2200,7 +2203,7 @@ static void showMain(void){
 static void tray(DWORD op){
     NOTIFYICONDATAW ni={0};ni.cbSize=sizeof(ni);ni.hWnd=mainWin;ni.uID=1;ni.uFlags=NIF_ICON|NIF_TIP|NIF_MESSAGE;
     ni.hIcon=icon;ni.uCallbackMessage=WM_TRAY;
-    copy(ni.szTip,L"Mira X 6.4 • Настройки прицела");
+    copy(ni.szTip,L"Mira X 6.5 • Настройки прицела");
     if(op==NIM_DELETE){
         KillTimer(mainWin,4);Shell_NotifyIconW(op,&ni);trayOK=FALSE;return;
     }

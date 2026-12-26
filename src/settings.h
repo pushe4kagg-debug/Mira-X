@@ -1,11 +1,23 @@
-static const Notes currentNews={{L"Рисование доступно в обычном режиме. Толщина кисти и линий от 1 до 9 пикселей.",
-    L"Можно стирать готовые формы, перекрашивать рисунок и сохранять правки.",
-    L"Перетаскивайте прицелы в коллекции. Профили следуют за прицелами.",
-    L"Сворачивание на панель задач, восстановление значка и смена источника обновлений."}};
-static void githubLink(void){
-    int hover=hot==GITHUBBTN;
-    area(GITHUBBTN,602,548,238,40);
+static const Notes currentNews={{L"На вкладке «Обновление» появилась кнопка «Сайт Mira X».",
+    L"На сайте есть инструкция по установке и ответы на частые вопросы.",
+    L"Кнопка «Связаться на GitHub» рядом открывает раздел для отзывов.",
+    L"Исходный код каждой новой версии доступен на странице выпуска."}};
+static void projectLinks(void){
+    int hover=hot==WEBSITEBTN;
+    area(WEBSITEBTN,452,548,144,40);
     COLORREF bgc=hover?WELL:CANVAS,c=hover?MINT:TEXT1;
+    if(hover)rect(452,548,144,40,9,bgc,EDGE);
+    circle(472,568,10,c);circle(472,568,8,bgc);
+    for(int dir=-1;dir<=1;dir+=2){
+        line(472,559,472+dir*4,564,1,c);
+        line(472+dir*4,564,472+dir*4,572,1,c);
+        line(472+dir*4,572,472,577,1,c);
+    }
+    line(463,568,481,568,1,c);
+    left(491,548,103,40,L"Сайт Mira X",1,c);
+    hover=hot==GITHUBBTN;
+    area(GITHUBBTN,602,548,238,40);
+    bgc=hover?WELL:CANVAS;c=hover?MINT:TEXT1;
     if(hover)rect(602,548,238,40,9,bgc,EDGE);
     glyph(7,623,568,c,bgc);
     left(643,548,194,40,L"Связаться на GitHub",1,c);
@@ -14,7 +26,7 @@ static void updatePage(void){
     int busy=updateThread||installer;
     WCHAR title[96];
     if(available)fmt(title,L"Доступна Mira X %lu.%lu",offered.version.major,offered.version.minor);
-    else copy(title,L"Mira X 6.4");
+    else copy(title,L"Mira X 6.5");
     rect(24,132,816,94,13,PANEL,available?MINT:EDGE);
     left(46,144,495,34,title,3,available?MINT:TEXT1);
     left(46,179,528,32,*updateMsg?updateMsg:L"Обновление установится только с вашего согласия.",0,updateError?RED:SOFT);
@@ -22,7 +34,7 @@ static void updatePage(void){
     else mid(578,158,240,42,job==INSTALL_NOW?L"Установка…":L"Проверка…",1,MINT);
     rect(24,239,816,200,13,PANEL,EDGE);
     glyph(IC_NEWS,56,265,MINT,PANEL);
-    left(77,249,510,32,available?L"Что нового":L"Что нового в версии 6.4",2,TEXT1);
+    left(77,249,510,32,available?L"Что нового":L"Что нового в версии 6.5",2,TEXT1);
     const Notes *notes=available?&offered.notes:&currentNews;
     if(available)btn(NEWSBTN,655,248,163,32,L"Подробнее  ↗",0);
     if(!notes->line[0][0])left(46,291,756,30,L"Описание доступно на странице выпуска. Нажмите «Подробнее».",0,SOFT);
@@ -32,7 +44,7 @@ static void updatePage(void){
         left(65,y,748,26,notes->line[i],0,TEXT1);
     }
     if(available&&!busy){
-        left(46,388,438,37,L"Сейчас установлена Mira X 6.4",0,SOFT);
+        left(46,388,438,37,L"Сейчас установлена Mira X 6.5",0,SOFT);
         btn(LATERBTN,518,388,126,37,L"Позже",0);
         btn(INSTALLBTN,654,388,164,37,canInstall?L"Установить":L"Скачать",2);
     }

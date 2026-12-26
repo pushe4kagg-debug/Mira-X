@@ -24,6 +24,12 @@ static BOOL qaShellNotify(DWORD op,PNOTIFYICONDATAW ni){
     qaTrayAdds++;qaTrayIcon=1;return TRUE;
 }
 #define Shell_NotifyIconW qaShellNotify
+static WCHAR qaOpened[512];
+static HINSTANCE WINAPI qaShellExecute(HWND w,LPCWSTR action,LPCWSTR target,LPCWSTR params,LPCWSTR dir,int show){
+    if(!action||lstrcmpW(action,L"open")||!target)return (HINSTANCE)31;
+    lstrcpynW(qaOpened,target,512);return (HINSTANCE)33;
+}
+#define ShellExecuteW qaShellExecute
 #include "mira.c"
 #include <stdio.h>
 #include <psapi.h>
@@ -239,6 +245,11 @@ int main(void){
     SetFilePointer(oldOptions,4,0,FILE_BEGIN);copy(oldRepo,L"other/project");check(blockIO(oldOptions,oldRepo,sizeof(oldRepo),1));
     SetFilePointer(oldOptions,0,0,FILE_BEGIN);check(optionsIO(oldOptions,0)&&!options.manual&&same(MIRA_REPO,L"pushe4kagg-debug/Mira-X"));CloseHandle(oldOptions);
     action(UPDATES,1,0,0);snap("update.bmp");check(hit(715,172)==UPDATEBTN&&hit(712,562)==GITHUBBTN);
+    check(hit(472,568)==WEBSITEBTN&&hit(541,568)==WEBSITEBTN&&hit(604,568)==GITHUBBTN);
+    action(WEBSITEBTN,1,0,0);check(same(qaOpened,L"https://pushe4kagg-debug.github.io/Mira-X/"));
+    action(GITHUBBTN,1,0,0);check(same(qaOpened,L"https://github.com/pushe4kagg-debug/Mira-X/issues"));
+    hot=WEBSITEBTN;snap("web65.bmp");hot=0;
+    check(!newer(&(Manifest){.major=6,.minor=4})&&!newer(&(Manifest){.major=6,.minor=5}));
     check(hit(290,482)==NOTIFYBTN&&hit(782,482)==SOURCEBTN&&hit(735,404)!=INSTALLBTN);
     action(INSTALLBTN,1,0,0);check(!updateThread&&!installer);
     action(NOTIFYBTN,1,0,0);save();defaults();loadConfig();check(options.manual);action(NOTIFYBTN,1,0,0);check(!options.manual);
@@ -251,13 +262,13 @@ int main(void){
         int bytes=(int)fread(releaseText,1,sizeof(releaseText),stream);fclose(stream);
         check(readNotes(&ns,releaseText,bytes)&&!memcmp(&ns,&currentNews,sizeof(Notes)));
     }
-    pendingOffer.version=(Manifest){.major=6,.minor=5};pendingOffer.notes=currentNews;
+    pendingOffer.version=(Manifest){.major=6,.minor=6};pendingOffer.notes=currentNews;
     job=CHECK_NOW;checkedResult(UP_NEW);canInstall=1;check(available&&!lockedSetup&&!installer&&!updateThread);
     copy(updateMsg,L"При установке Mira X сохранит настройки и перезапустится.");
     snap("offer.bmp");check(hit(722,407)==INSTALLBTN&&hit(585,407)==LATERBTN&&hit(700,262)==NEWSBTN);
     theme.light=1;scale=1.25;freeFonts();snap("offerLight.bmp");theme.light=0;scale=1;freeFonts();
     WCHAR path[288];releasePath(path,&offered.version,L"MiraX-Setup.exe");
-    check(same(path,L"/pushe4kagg-debug/Mira-X/releases/download/v6.5/MiraX-Setup.exe"));
+    check(same(path,L"/pushe4kagg-debug/Mira-X/releases/download/v6.6/MiraX-Setup.exe"));
     action(LATERBTN,1,0,0);check(!available&&!updateThread&&!installer&&options.snoozed==versionId());
     job=CHECK_AUTO;checkedResult(UP_NEW);check(!available);
     job=CHECK_NOW;checkedResult(UP_NEW);check(available);checkedResult(UP_CURRENT);check(!available);
