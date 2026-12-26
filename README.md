@@ -1,6 +1,8 @@
 # Mira X — прицел для игр на Windows
 
-**[Скачать Mira X 6.5 для Windows 10 и 11 (x64)](https://github.com/pushe4kagg-debug/Mira-X/releases/latest/download/MiraX-Setup.exe)** · [Исходный код](src/) · [Что нового](https://github.com/pushe4kagg-debug/Mira-X/releases/latest)
+**[Скачать Mira X 6.5 для Windows 10 и 11 (x64)](https://github.com/pushe4kagg-debug/Mira-X/releases/latest/download/MiraX-Setup.exe)** · [Что нового](https://github.com/pushe4kagg-debug/Mira-X/releases/latest)
+
+[Скачать исходный код 6.5 (ZIP)](https://raw.githubusercontent.com/pushe4kagg-debug/Mira-X/main/MiraX-Source-6.5.zip) · [Посмотреть код](src/) · [Как собрать](src/BUILD.txt)
 
 Выберите готовый прицел или нарисуйте свой по пикселям. Mira X показывает прицел только в выбранных играх и скрывает его при переключении в другое окно.
 
