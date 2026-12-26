@@ -1,0 +1,20 @@
+# Локальные настройки, сертификаты и ключи
+*.dpapi
+*.pfx
+*.p12
+*.key
+*.pem
+.env*
+*.bin
+*.log
+*.bmp
+/outputs/
+/work/
+/src/*.exe
+/src/*.png
+/src/MiraX-news.txt
+/src/.zig-cache/
+/src/zig-out/
+/src/test-install/
+/src/*.obj
+/src/*.o
